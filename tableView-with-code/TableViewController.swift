@@ -29,6 +29,23 @@ class TableViewController: UITableViewController {
         
         tableView.register(TableViewCell.self, forCellReuseIdentifier: "cell")
         
+        navigationItem.title = "Films"
+        
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            barButtonSystemItem: .add,
+            target: self,
+            action: #selector(addNewFilm)
+        )
+        
+        navigationController?.navigationBar.tintColor = .systemBlue
+        
+    }
+    
+    
+    
+    @objc func addNewFilm () {
+        filmsArray.append(Film(name: "?!?!?!?", imageName: "?", description: "Description......."))
+        tableView.reloadData()
     }
 
     // MARK: - Table view data source
@@ -63,5 +80,13 @@ class TableViewController: UITableViewController {
         vc.film = filmsArray[indexPath.row]
         navigationController?.pushViewController(vc, animated: true)
     }
-
+    
+    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+        if editingStyle == .delete {
+            filmsArray.remove(at: indexPath.row)
+            
+            tableView.deleteRows(at: [indexPath], with: .fade)
+        } else if editingStyle == .insert {
+        }
+    }
 }
